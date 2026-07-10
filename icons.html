@@ -1,0 +1,664 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icons 图标库 · 挑选</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --border: #dfe1e6;
+    --text: #172b4d;
+    --text-muted: #6b778c;
+    --primary: #0052cc;
+    --primary-hover: #0747a6;
+    --radius: 8px;
+    --shadow: 0 1px 1px rgba(9,30,66,.08), 0 0 1px rgba(9,30,66,.12);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── header ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    white-space: nowrap;
+  }
+  .header h1 small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 8px;
+  }
+  .header-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1;
+    max-width: 540px;
+    min-width: 200px;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 140px;
+  }
+  .search-box .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 8px 10px 8px 32px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .15s;
+    background: var(--bg);
+  }
+  .search-box input:focus {
+    border-color: var(--primary);
+  }
+  .count-badge {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    background: var(--bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── toolbar ── */
+  .toolbar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .filter-btn {
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .12s;
+    color: var(--text-muted);
+    user-select: none;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* ── grid ── */
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 32px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 4px;
+  }
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 4px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all .12s;
+    position: relative;
+    min-height: 74px;
+  }
+  .icon-cell:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0,82,204,.15);
+    transform: translateY(-1px);
+  }
+  .icon-cell .icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: #374151;
+    font-size: 20px;
+  }
+  .icon-cell .label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .icon-cell .copy-tip {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #172b4d;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity .12s;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .icon-cell .copy-tip.show { opacity: 1; bottom: -26px; }
+
+  .icon-cell.selected {
+    border-color: var(--primary);
+    background: #e6effc;
+  }
+  .icon-cell.selected .icon-wrap { color: var(--primary); }
+
+  /* ── empty ── */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state p { font-size: 14px; }
+
+  /* ── toast ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #172b4d;
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    opacity: 0;
+    transition: all .25s;
+    pointer-events: none;
+    z-index: 999;
+    box-shadow: 0 4px 16px rgba(9,30,66,.25);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── responsive ── */
+  @media (max-width: 600px) {
+    .header { padding: 14px 16px; }
+    .header-inner { flex-direction: column; align-items: stretch; }
+    .header-controls { max-width: 100%; }
+    .toolbar { padding: 10px 16px 0; }
+    .grid { padding: 10px 16px 28px; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 3px; }
+    .icon-cell { min-height: 64px; padding: 8px 2px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <h1>Icons <small>点击复制名称 · Font Awesome 6</small></h1>
+    <div class="header-controls">
+      <div class="search-box">
+        <i class="fa-solid fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="搜索图标…" autofocus>
+      </div>
+      <span class="count-badge" id="countBadge">0 个图标</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" id="categoryBar"></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ──────────────────────────────────────────────
+   Font Awesome 6 Free 图标列表 (fa-solid)
+   按分类组织，方便查找
+   ────────────────────────────────────────────── */
+const icons = {
+  "常用": [
+    "house","user","gear","bell","envelope","magnifying-glass","heart","star","bookmark","tag","trash-can",
+    "pencil","floppy-disk","folder","folder-open","paperclip","link","image","camera","video","music",
+    "print","clock","calendar","circle","check","xmark","plus","minus","chevron-down","chevron-up",
+    "chevron-left","chevron-right","arrow-down","arrow-up","arrow-left","arrow-right","angle-down",
+    "angle-up","angle-left","angle-right","circle-check","circle-xmark","circle-info","circle-question",
+    "circle-exclamation","triangle-exclamation","ban","power-off","lock","lock-open","key","flag",
+    "thumbtack","filter","sliders","bars","ellipsis","ellipsis-vertical","grid","list","table-cells"
+  ],
+  "方向 / 箭头": [
+    "arrow-down","arrow-up","arrow-left","arrow-right","arrow-down-long","arrow-up-long","arrow-left-long",
+    "arrow-right-long","arrow-down-wide-short","arrow-up-wide-short","arrow-down-short-wide","arrow-up-short-wide",
+    "caret-down","caret-up","caret-left","caret-right","chevron-down","chevron-up","chevron-left","chevron-right",
+    "angles-down","angles-up","angles-left","angles-right","circle-arrow-down","circle-arrow-up","circle-arrow-left",
+    "circle-arrow-right","square-arrow-up-right","arrow-pointer","arrow-rotate-left","arrow-rotate-right",
+    "arrows-rotate","reply","share","share-from-square","turn-down","turn-up","arrow-right-from-bracket",
+    "arrow-right-to-bracket","arrow-up-from-bracket","arrow-up-right-from-square","up-down","left-right",
+    "right-left","down-long","up-long","left-long","right-long","maximize","minimize","expand","compress",
+    "down-to-line","up-to-line","left-to-line","right-to-line","up-from-line","down-from-line","left-from-line",
+    "right-from-line","up-down-left-right"
+  ],
+  "界面 / 导航": [
+    "house","building","location-dot","map","map-pin","compass","globe","road","signs-post","grip","grip-vertical",
+    "grip-dots","grip-dots-vertical","ruler-combined","ruler-horizontal","ruler-vertical","layer-group",
+    "clone","copy","paste","cut","eraser","eye","eye-slash","wifi","signal","battery-full","battery-three-quarters",
+    "battery-half","battery-quarter","battery-empty","plug","power-off","microchip","gamepad","keyboard",
+    "mouse","laptop","computer","tablet","mobile","mobile-button","desktop","display","print","camera-retro",
+    "fax","satellite","satellite-dish","upload","download","cloud-arrow-up","cloud-arrow-down","inbox",
+    "folder-tree","folder-plus","folder-minus","folder-open","file","file-lines","file-pdf","file-word",
+    "file-excel","file-powerpoint","file-image","file-video","file-audio","file-zipper","file-export",
+    "file-import","file-csv","file-code","scissors","clipboard","clipboard-list","clipboard-check",
+    "clipboard-question","clipboard-user","clipboard-exclamation","clipboard-plus","clipboard-minus",
+    "clipboard-pen","clipboard-pen-clip","note-sticky","notes-medical","message","comment","comments",
+    "comment-dots","comment-medical","message-lines","message-dots","message-smile","message-image",
+    "message-pen","reply-all","share-all","envelope-circle-check","inbox-full","inbox-archive",
+    "inbox-arrow-down","inbox-arrow-up","quote-left","quote-right","at","hashtag","qrcode","barcode"
+  ],
+  "编辑 / 文档": [
+    "pen","pen-clip","pen-fancy","pen-line","pen-nib","pen-paintbrush","pen-ruler","pencil","pencil-clip",
+    "pencil-fancy","pencil-line","pencil-nib","pencil-paintbrush","pencil-ruler","marker","highlighter",
+    "brush","paintbrush","paint-roller","paint-bucket","palette","file","file-lines","file-pen","file-circle-plus",
+    "file-plus","file-minus","file-excel","file-word","file-powerpoint","file-image","file-video","file-audio",
+    "file-zipper","file-export","file-import","file-csv","file-code","file-pdf","file-circle-check",
+    "file-circle-exclamation","file-circle-minus","file-circle-plus","file-circle-question","file-circle-xmark",
+    "file-signature","file-contract","file-invoice","file-invoice-dollar","file-medical","file-prescription",
+    "file-waveform","copy","clipboard","clipboard-list","clipboard-check","clipboard-question","scissors",
+    "cut","paste","eraser","trash-can","trash-can-arrow-up","trash-can-clock","trash-can-list",
+    "trash-can-plus","trash-can-slash","trash-can-undo","trash","trash-arrow-up","trash-clock","trash-list",
+    "trash-plus","trash-slash","trash-undo","rotate","rotate-left","rotate-right","flip-horizontal",
+    "flip-vertical","border-all","border-none","border-left","border-right","border-top","border-bottom",
+    "border-inner","border-outer","border-cell","border-style","border-style-alt","border-style-dotted",
+    "border-style-dashed","border-style-solid","border-corner","border-round","border-round-corner",
+    "align-left","align-center","align-right","align-justify","indent","outdent","list","list-ul",
+    "list-ol","list-check","list-radio","list-music","list-timeline","list-tree","table","table-list",
+    "table-cells","table-cells-large","table-columns","table-rows","table-pivot","table-plus","table-tree",
+    "columns-3","rows","spell-check","text-height","text-width","text-size","type","superscript",
+    "subscript","strikethrough","underline","bold","italic","font","heading","paragraph","quote-right",
+    "quote-left","percent","asterisk","section","pilcrow","code","code-compare","code-branch","code-fork",
+    "code-merge","code-pull-request","code-commit","code-review","code-simple","terminal","window-maximize",
+    "window-minimize","window-restore","window-close","square","circle","circle-dot","circle-half-stroke",
+    "diamond","triangle","hexagon","octagon","pentagon","chevron-circle-down","chevron-circle-up",
+    "chevron-circle-left","chevron-circle-right","chevron-square-down","chevron-square-up","chevron-square-left",
+    "chevron-square-right","caret-square-down","caret-square-up","caret-square-left","caret-square-right"
+  ],
+  "用户 / 人物": [
+    "user","user-plus","user-minus","user-check","user-gear","user-xmark","user-pen","user-tie",
+    "user-graduate","user-doctor","user-nurse","user-md","user-secret","user-shield","user-astronaut",
+    "user-ninja","user-robot","user-alien","user-hoodie","user-visor","user-crown","user-vneck",
+    "user-vneck-hair","user-vneck-hair-long","user-hair","user-hair-long","user-hair-mullet",
+    "user-police","user-tag","user-clock","user-group","user-group-crown","users","users-gear",
+    "users-medical","users-slash","users-viewfinder","user-large","user-large-slash","user-slash",
+    "address-book","address-card","id-card","id-card-clip","contact-book","contact-card","face-smile",
+    "face-frown","face-meh","face-smile-wink","face-laugh","face-grin","face-grin-wide","face-grin-stars",
+    "face-grin-tongue","face-kiss","face-kiss-wink-heart","face-sad-tear","face-angry","face-dizzy",
+    "face-flushed","face-frown-open","face-meh-blank","face-surprise","face-tired","face-rolling-eyes",
+    "face-grin-squint","face-grin-squint-tears","face-grin-hearts","face-grin-tongue-squint",
+    "face-grin-tongue-wink","face-grin-wink","face-laugh-squint","face-laugh-wink","face-sad-cry",
+    "face-meh","hand","hand-back-fist","hand-lizard","hand-peace","hand-point-up","hand-point-down",
+    "hand-point-left","hand-point-right","hand-pointer","hand-scissors","hand-sparkles","hand-spock",
+    "hand-wave","hands","hand-fist","hand-middle-finger","hand-holding","hand-holding-hand",
+    "hand-holding-dollar","hand-holding-droplet","hand-holding-heart","hand-holding-medical",
+    "hand-holding-seedling","hand-holding-skull","hand-holding-box","hand-love","hand-peace",
+    "hand-peace-fingers","thumbs-up","thumbs-down","person","person-walking","person-running",
+    "person-swimming","person-biking","person-hiking","person-skiing","person-snowboarding",
+    "person-dress","person-praying","person-chalkboard","person-circle-check","person-circle-exclamation",
+    "person-circle-minus","person-circle-plus","person-circle-question","person-circle-xmark",
+    "person-shelter","person-seat","person-seat-reclined","person-sign","person-simple","person-skating",
+    "restroom","baby","child","child-reaching","children","wheelchair","blind","deaf","ear-listen",
+    "ear-deaf","sign-language","language","volume-high","volume-low","volume-off","volume-xmark",
+    "tower-broadcast","tower-cell"
+  ],
+  "金融 / 商务": [
+    "wallet","money-bill","money-bill-1","money-bill-wave","money-bill-wave-alt","money-check",
+    "money-check-dollar","money-bill-transfer","money-bill-trend-up","money-bills","money-from-bracket",
+    "money-simple-from-bracket","bank","building-columns","landmark","coins","coin","coin-blank",
+    "coin-front","coin-vertical","bitcoin-sign","dollar-sign","euro-sign","pound-sign","yen-sign",
+    "ruble-sign","rupee-sign","won-sign","lira-sign","shekel-sign","peso-sign","peseta-sign",
+    "franc-sign","cent-sign","cents-sign","chart-simple","chart-line","chart-bar","chart-pie",
+    "chart-area","chart-scatter","chart-scatter-3d","chart-gantt","chart-waterfall","chart-network",
+    "chart-radar","chart-polar","chart-pyramid","chart-column","chart-bubble","chart-candlestick",
+    "chart-tree-map","chart-sunburst","chart-sankey","chart-parallel","chart-line-down","chart-line-up",
+    "chart-bar-alt","chart-bar-stacked","chart-column-stacked","chart-pie-alt","chart-ring",
+    "chart-donut","chart-scatter-bubble","chart-mixed","chart-scatter-3d","chart-scatter-bubble",
+    "arrow-trend-up","arrow-trend-down","target","bullseye","paper-plane","scale-balanced",
+    "scale-unbalanced","weight-scale","mass","balance-scale","briefcase","briefcase-blank",
+    "briefcase-medical","suitcase","suitcase-rolling","calculator","abacus","percent",
+    "badge-dollar","badge-percent","receipt","receipt-alt","barcode-read","barcode-scan",
+    "display-chart-up","display-medical","display-dollar","display-arrow-down","display-code",
+    "display-chart-up-circle-dollar","display-chart-up-circle-currency","display-slash","circle-dollar",
+    "circle-dollar-to-slot","trophy","award","medal","crown","gem","diamond","star","star-half",
+    "star-half-stroke","ranking-star","ranking-stars","crown","crown-alt","fire-flame-curved",
+    "fire-flame-simple","fire-extinguisher","gas-pump","car","car-side","car-front","car-rear",
+    "truck","truck-fast","truck-medical","truck-moving","truck-pickup","truck-plow","truck-container",
+    "truck-monster","truck-tow","traffic-cone","traffic-light","road","bridge","bridge-water",
+    "bridge-circle-check","bridge-circle-exclamation","ferry","anchor","ship","sailboat","plane",
+    "plane-alt","plane-arrival","plane-departure","plane-circle-check","plane-circle-exclamation",
+    "plane-circle-xmark","plane-lock","plane-prop","plane-slash","plane-tail","plane-up",
+    "plane-up-slash","helicopter","helicopter-symbol","rocket","rocket-launch","fighter-jet",
+    "jet-fighter","jet-fighter-up","train","train-subway","train-tram","train-track","train-light",
+    "bus","bus-simple","bus-alt","taxi","taxi-alt","tractor","motorcycle","ambulance","fire-truck",
+    "bicycle","scooter","skateboard","roller-skate","skating","ski-boot","ski-boot-ski",
+    "tire","tire-flat","tire-pressure-warning","tire-rugged","car-battery","car-building",
+    "car-burst","car-bump","car-crash","car-garage","car-mirrors","car-rear","car-side-bolt",
+    "car-tilt","car-tunnel","car-wash","charging-station","engine","engine-warning","gas-pump-slash",
+    "gauge","gauge-high","gauge-low","gauge-max","gauge-min","gauge-simple","gauge-simple-high",
+    "gauge-simple-low","gauge-simple-max","gauge-simple-min","oil-can","oil-can-drip","oil-well",
+    "spray-can-sparkles","spray-can-sparkles-alt","spray-can-sparkles-slash"
+  ],
+  "开发 / 工具": [
+    "terminal","code","code-branch","code-fork","code-compare","code-pull-request","code-merge",
+    "code-commit","code-review","code-simple","brackets-curly","brackets-round","brackets-square",
+    "brackets-angle","screwdriver-wrench","wrench","hammer","hammer-crash","screwdriver","toolbox",
+    "toolbox-alt","toolbox-alt","tools","screwdriver-wrench","screwdriver-wrench-alt",
+    "gears","cogs","gear","gear-complex","gear-complex-code","gearshift","wrench-simple",
+    "wand-sparkles","sparkles","magic","magic-wand-sparkles","wand","wand-magic","wand-magic-sparkles",
+    "plus-minus","divide","xmark","equals","ellipsis","ellipsis-vertical","minus","plus",
+    "grip","grip-lines","grip-lines-vertical","grip-dots","grip-dots-vertical","grid-2",
+    "grid-2-plus","grid-4","grid-5","grid-dividers","grid-horizontal","grid-round",
+    "grid-round-2","grid-round-4","grid-round-5","border","border-all","border-none",
+    "border-left","border-right","border-top","border-bottom","border-inner","border-outer",
+    "border-style","border-style-alt","layers","layer-group","layer-plus","layer-minus",
+    "layer-group-slash","diagram-project","diagram-cells","diagram-lean-canvas","diagram-nested",
+    "diagram-predecessor","diagram-project","diagram-sankey","diagram-subtask","diagram-successor",
+    "diagram-venn","flowchart","section","sitemap","tree-diagram","boxes-stacked","box-archive",
+    "box-open","box-open-full","box-taped","box-check","box-dollar","box-heart","boxes",
+    "boxes-stacked-alt","container-storage","pallet","pallet-box","pallet-alt","crate","crate-empty",
+    "camera","camera-retro","camera-polaroid","camera-slash","camera-viewfinder","camera-web",
+    "camera-web-slash","cruzeiro-sign","database","database-arrow-down","database-arrow-up",
+    "database-check","database-gear","database-minus","database-plus","database-slash","database-xmark",
+    "server","hard-drive","sd-card","sd-card-alt","microchip","cpu","cpu-alt","memory",
+    "motherboard","circuit-board","processor","chip","graphic-style","resolution","display",
+    "display-code","display-medical","display-slash","laptop","laptop-code","laptop-medical",
+    "laptop-mobile","laptop-slash","mobile","mobile-notch","mobile-retro","mobile-screen",
+    "mobile-screen-button","tablet","tablet-screen","tablet-screen-button","computer",
+    "computer-classic","computer-mouse","computer-mouse-scrollwheel","computer-speaker",
+    "desktop","desktop-arrow-down","display","display-arrow-down","display-chart-up",
+    "monitor-waveform","oscilloscope","plot","plug","power-off","battery-full","battery-three-quarters",
+    "battery-half","battery-quarter","battery-empty","battery-bolt","battery-exclamation",
+    "battery-low","battery-medium","battery-slash","recycle","trash","trash-can","trash-plus",
+    "trash-can-clock","trash-can-list","trash-can-slash","trash-can-undo","trash-slash",
+    "trash-undo","lightbulb","lightbulb-cfl","lightbulb-cfl-on","lightbulb-dollar",
+    "lightbulb-exclamation","lightbulb-gear","lightbulb-message","lightbulb-on","lightbulb-slash",
+    "lamp","lamp-desk","lamp-floor","lamp-street","fan","fan-table",
+    "lamp","lamp-desk","lamp-floor","lamp-street","nightlight","flashlight","reading"
+  ],
+  "形状 / 标志": [
+    "circle","circle-check","circle-dot","circle-exclamation","circle-half","circle-half-stroke",
+    "circle-info","circle-minus","circle-nodes","circle-notch","circle-pause","circle-play",
+    "circle-plus","circle-question","circle-radiation","circle-right","circle-stop","circle-up",
+    "circle-user","circle-xmark","square","square-check","square-envelope","square-exclamation",
+    "square-full","square-h","square-info","square-minus","square-nfi","square-parking",
+    "square-pen","square-person-confined","square-phone","square-phone-flip","square-plus",
+    "square-poll-horizontal","square-poll-vertical","square-quote","square-rss","square-share-nodes",
+    "square-sliders","square-sliders-vertical","square-up-right","square-xmark","square-virus",
+    "square-arrow-up-right","square-caret-down","square-caret-left","square-caret-right",
+    "square-caret-up","square-check","square-dashed","square-dot","square-envelope",
+    "rectangle","rectangle-ad","rectangle-list","rectangle-wide","rectangle-xmark",
+    "rectangle-vertical-history","rectangle-vertical","rectangle-pro","rectangle-history",
+    "rectangle-history-circle-plus","rectangle-history-circle-user","diamond","diamond-turn-right",
+    "diamond-exclamation","diamond-half","diamond-plus","triangle","triangle-exclamation",
+    "triangle-person-digging","triangle-instrument","triangle-music","triangle-warning",
+    "triangle-wheelchair","hexagon","hexagon-check","hexagon-exclamation","hexagon-minus",
+    "hexagon-plus","hexagon-xmark","hexagon-vertical-nft","hexagon-vertical-nft-slanted",
+    "octagon","octagon-check","octagon-exclamation","octagon-minus","octagon-plus",
+    "octagon-xmark","octagon-divide","octagon-pause","pentagon","pentagon-half",
+    "badge","badge-check","badge-dollar","badge-percent","badge-sheriff","badge-cc","badge-voicemail",
+    "badge-holly","badge-ad","badge-pie","badge-tm","badge-warranty","badge-leaf",
+    "shield","shield-check","shield-exclamation","shield-halved","shield-minus","shield-plus",
+    "shield-xmark","shield-blank","shield-cat","shield-dog","shield-heart","shield-keyhole",
+    "shield-slash","shield-virus","shield-quartered","star","star-half","star-half-stroke",
+    "star-and-crescent","star-exclamation","star-sharp","star-sharp-half","star-sharp-half-stroke",
+    "heart","heart-circle-check","heart-circle-exclamation","heart-circle-minus","heart-circle-plus",
+    "heart-circle-xmark","heart-crack","heart-half","heart-half-stroke","heart-pulse",
+    "heart-circle-bolt","heart-circle-minus","cross","crosshairs","crosshairs-simple",
+    "asterisk","plus","minus","xmark","divide","equals","not-equal","greater-than",
+    "greater-than-equal","less-than","less-than-equal","infinity","sigma","pi","theta",
+    "lambda","omega","epsilon","delta","gamma","alpha","beta","hashtag","caret-down",
+    "caret-left","caret-right","caret-up","ellipsis","ellipsis-vertical","arrow-pointer",
+    "arrow-pointer-style","cursor","crosshairs","bullseye-arrow","bullseye-pointer",
+    "location-arrow","location-crosshairs","location-dot","location-pin","location-plus",
+    "map-location","map-location-dot","map-pin","flag","flag-checkered","flag-pennant",
+    "flag-usa","signal-bars","signal-bars-good","signal-bars-fair","signal-bars-weak",
+    "signal-bars-slash","signal","signal-good","signal-fair","signal-weak","signal-slash",
+    "sun","moon","cloud","cloud-sun","cloud-moon","cloud-sun-rain","cloud-moon-rain",
+    "cloud-showers-heavy","cloud-rain","cloud-bolt","cloud-bolt-moon","cloud-bolt-sun",
+    "cloud-fog","cloud-hail","cloud-hail-mixed","cloud-meatball","cloud-music","cloud-rainbow",
+    "cloud-sleet","cloud-snow","cloud-word","clouds","clouds-moon","clouds-sun","droplet",
+    "droplet-degree","droplet-percent","droplet-slash","water","water-arrow-down",
+    "water-arrow-up","water-ladder","drops","raindrops","snowflake","snowflake-droplets",
+    "snowplow","snowman","snowman-head","snowboarding","snowmobile","wind","wind-warning",
+    "windsock","tornado","hurricane","dust-storm","sun-haze","sun-dust","sun-plant-wilt",
+    "smog","smoke","fog","foggy","volcano","mountain","mountain-sun","mountain-city",
+    "tree","tree-city","tree-deciduous","tree-palm","tree-pine","cactus","seedling",
+    "flower","flower-daisy","flower-tulip","flower-daffodil","flower-lotus","seedling",
+    "sprout","leaves","leaf","leaf-heart","leaf-maple","leaf-oak","leaves","bonsai-tree",
+    "herbs","herb","mushroom","acorn","pinecone","apple-whole","apple-core","carrot",
+    "lemon","orange","cherries","grapes","strawberry","watermelon","watermelon-slice",
+    "coconut","kiwi-bird","pear","peach","peanut","plum","pineapple","pumpkin","egg",
+    "eggplant","avocado","banana","bread-loaf","bread-slice","cheese","cheese-swiss",
+    "bacon","pizza","pizza-slice","burger","hamburger","french-fries","hot-dog","sandwich",
+    "popcorn","pretzel","cookie","cookie-bite","cake-candles","cupcake","candy","candy-bar",
+    "lollipop","ice-cream","ice-cream-cone","donut","croissant","baguette","bagel","pancakes",
+    "waffle","crepe","crepe-alt","mug-hot","mug-saucer","coffee","coffee-bean","coffee-beans",
+    "coffee-pot","cup","cup-togo","cup-straw","cup-straw-swoosh","beer","beer-mug","beer-mug-empty",
+    "whiskey-glass","whiskey-glass-ice","glass-water","glass-water-droplet","glass-citrus",
+    "champagne-glasses","wine-glass","wine-glass-alt","wine-bottle","bottle-water","bottle-droplet",
+    "baby-bottle","baby-formula","baby-carriage","milk","milk-alt","cart-plus","shopping-cart",
+    "shopping-bag","shopping-basket","bag-shopping","bag-shopping-plus",
+    "gift","gift-card","gifts","party-bell","party-horn","party-popper","balloons","balloon",
+    "confetti","confetti-sparkle","confetti-sparkle-alt","confetti","rubber-ball",
+    "credit-card","credit-card-alt","credit-card-blank","credit-card-front","credit-card-back",
+    "piggy-bank","safe","safe-box","safe-box-alt","vault","vault-alt","vial","vial-circle-check",
+    "vial-virus","flask","flask-round","flask-round-poison","flask-round-potion",
+    "flask","beaker","test-tube","test-tube-alt","test-tubes","microscope","microscope-alt",
+    "biohazard","radiation","radiation-alt","atom","atom-alt","aperture","lens","lens-alt",
+    "nfc-magnifying-glass","nfc-pen","nfc-signal","nfc-slash","nfc-symbol","nfc-trash",
+    "nfc-lock","nfc-directional","nfc-magnifying-glass","nfc-pen","nfc-signal","nfc-slash"
+  ],
+  "品牌 / 社交": [
+    "twitter","github","linkedin","facebook","instagram","youtube","reddit","discord","slack",
+    "telegram","whatsapp","tiktok","snapchat","pinterest","twitch","medium","stack-overflow",
+    "stack-exchange","codepen","gitlab","bitbucket","docker","npm","node","python","java",
+    "js","html5","css3","react","angular","vuejs","bootstrap","tailwind","sass","less",
+    "ubuntu","windows","apple","linux","android","chrome","firefox","edge","safari","opera",
+    "internet-explorer","wordpress","shopify","magento","drupal","joomla","wix","square-font-awesome",
+    "font-awesome","fonticons","aws","google","google-play","google-drive","google-wallet",
+    "google-pay","google-plus","microsoft","microsoft-teams","figma","sketch","adobe",
+    "creative-commons","creative-commons-by","creative-commons-nc","creative-commons-sa",
+    "creative-commons-zero","creative-commons-nd","dribbble","behance","flickr","vimeo",
+    "soundcloud","spotify","deezer","apple-music","amazon","amazon-pay","ebay","etsy",
+    "paypal","stripe","square-pinterest","square-reddit","square-twitter","square-github",
+    "square-facebook","square-instagram","square-youtube","square-js","square-dribbble",
+    "square-behance","square-vimeo","square-soundcloud","square-spotify","square-paypal",
+    "square-amazon","square-gitlab","square-google-plus","square-upwork","square-x-twitter",
+    "square-threads","square-bluesky","square-meta","x-twitter","threads","bluesky","meta",
+    "upwork","rust","swift","kotlin","typescript","flutter","deno","bun","figma","notion",
+    "trello","jira","asana","baseball","basketball","football","soccer","volleyball",
+    "baseball-bat-ball","basketball-hoop","football-helmet","golf-ball","golf-club",
+    "table-tennis","table-tennis-paddle-ball","badminton","tennis-ball","tennis-racket",
+    "hockey-puck","hockey-sticks","curling-stone","bowling-ball","bowling-pins","darts",
+    "arcade-machine","axe-battle","bow-arrow","bowling-ball-pin","boxing-glove","chess",
+    "chess-bishop","chess-king","chess-knight","chess-pawn","chess-queen","chess-rook",
+    "chess-board","circle-chess","cricket-bat-ball","dice","dice-d6","dice-d8","dice-d10",
+    "dice-d12","dice-d20","dice-four","dice-one","dice-five","dice-six","dice-three",
+    "dice-two","dungeon","fairy","fairy-wand","fantasy","fencing","field-hockey-stick-ball",
+    "first-aid","fishing-rod","fishing","game-board","game-board-alt","game-console-handheld",
+    "game-console-handheld-crank","gamepad","gamepad-modern","gamepad-alt","gear","ghost",
+    "go-kart","go-kart-track","goal-net","greeting-card","grid-games","group-arrows-rotate",
+    "guarani-sign","guide-dog","gun","gun-sight","h1","h2","h3","hammer-war","hand-fist",
+    "hand-sparkles","handcuffs","hands-bubbles","hands-bound","hands-bubbles","hands-holding",
+    "hands-holding-child","hands-holding-circle","hands-holding-diamond","hands-holding-dollar",
+    "hands-holding-heart","hands-horns","hands-praying"
+  ]
+};
+
+/* dedupe & flatten */
+const allNames = [...new Set(Object.values(icons).flat())].sort();
+
+/* ──────────────────────────────────────────────
+   Render
+   ────────────────────────────────────────────── */
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('searchInput');
+const countBadge = document.getElementById('countBadge');
+const categoryBar = document.getElementById('categoryBar');
+const toast = document.getElementById('toast');
+
+let currentCategory = '全部';
+let currentSearch = '';
+let toastTimer = null;
+
+/* category pills */
+const categories = ['全部', ...Object.keys(icons)];
+categories.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (cat === currentCategory ? ' active' : '');
+  btn.textContent = cat;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = cat;
+    render();
+  });
+  categoryBar.appendChild(btn);
+});
+
+function getFilteredIcons() {
+  let names = currentCategory === '全部' ? allNames : (icons[currentCategory] || []);
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    names = names.filter(n => n.includes(q));
+  }
+  return names;
+}
+
+function render() {
+  const names = getFilteredIcons();
+  countBadge.textContent = `${names.length} 个图标`;
+
+  if (names.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><p>没有找到匹配的图标</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  names.forEach(name => {
+    const cell = document.createElement('div');
+    cell.className = 'icon-cell';
+    cell.innerHTML = `<div class="icon-wrap"><i class="fa-solid fa-${name}"></i></div>
+                       <span class="label">fa-${name}</span>
+                       <span class="copy-tip">已复制</span>`;
+    cell.addEventListener('click', () => copyName(name, cell));
+    grid.appendChild(cell);
+  });
+}
+
+function copyName(name, cell) {
+  const text = `fa-${name}`;
+  navigator.clipboard.writeText(text).then(() => {
+    showTip(cell);
+    highlight(cell);
+    showToast(`已复制 <strong>${text}</strong>`);
+  }).catch(() => {
+    /* fallback */
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showTip(cell);
+    highlight(cell);
+    showToast(`已复制 <strong>${text}</strong>`);
+  });
+}
+
+function showTip(cell) {
+  const tip = cell.querySelector('.copy-tip');
+  tip.classList.add('show');
+  setTimeout(() => tip.classList.remove('show'), 1200);
+}
+
+function highlight(cell) {
+  document.querySelectorAll('.icon-cell.selected').forEach(el => el.classList.remove('selected'));
+  cell.classList.add('selected');
+}
+
+function showToast(msg) {
+  toast.innerHTML = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+searchInput.addEventListener('input', () => {
+  currentSearch = searchInput.value;
+  render();
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
